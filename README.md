@@ -21,6 +21,20 @@ A modern, scalable product management frontend application built with React, Typ
 - **Code Quality**: ESLint and Prettier for code formatting and linting
 - **Error Handling**: Comprehensive error boundary implementation
 
+
+---
+
+## 🏗️ Brief Architectural Decisions / Trade-offs
+
+- **Feature-based architecture**: Modules are organized by feature (items, api, hooks, schemas, pages, etc.) to improve scalability, maintainability, and team collaboration.
+- **Mock API with in-memory storage**: Simplifies development and focuses on frontend architecture and UX. Data persists only during the session.
+- **React Query for server state**: Efficient caching and data fetching without introducing complex global state.
+- **URL-based pagination**: Pagination state stored in URL query parameters for shareable/bookmarkable views, trading slight complexity for better UX.
+- **Type safety over speed**: Full TypeScript + Zod schemas for runtime and compile-time type safety, trading some initial development speed for reliability.
+- **shadcn/ui + Tailwind CSS**: Provides accessible, composable UI components while maintaining flexibility in styling.
+
+---
+
 ## 🛠️ Tech Stack
 
 ### Core Dependencies
