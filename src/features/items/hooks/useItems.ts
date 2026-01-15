@@ -1,9 +1,10 @@
 import { useQuery } from '@tanstack/react-query';
 import { itemApi } from '../api/item.api';
 import { itemKeys } from '../api/item.queryKeys';
+import type { ItemFilters } from './useItemFilters';
 
-export const useItems = () =>
+export const useItems = (filters: ItemFilters) =>
     useQuery({
-        queryKey: itemKeys.all,
-        queryFn: itemApi.getItems,
+        queryKey: itemKeys.list(filters),
+        queryFn: () => itemApi.getItems(filters),
     });
