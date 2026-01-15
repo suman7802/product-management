@@ -1,9 +1,25 @@
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Calendar, Package, DollarSign, BarChart3 } from 'lucide-react';
+import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+    AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
+
 import { ItemImageGallery } from './ItemImageGallery';
 import { Separator } from '@/components/ui/separator';
 import type { Item } from '../types/item.types';
+import { Button } from '@/components/ui/button';
+import { useNavigate } from 'react-router-dom';
+import { useDeleteItem } from '../hooks/useDeleteItem';
+import toast from 'react-hot-toast';
 
 interface ItemDetailProps {
     item: Item;
@@ -11,6 +27,25 @@ interface ItemDetailProps {
 
 export const ItemDetail = ({ item }: ItemDetailProps) => {
     const imageUrls = [item.imageUrl];
+    const navigate = useNavigate();
+
+    const { mutate, isPending } = useDeleteItem();
+
+    const onConfirmDelete = () => {
+        mutate(item.id, {
+            onSuccess: () => {
+                toast.success('Item deleted successfully');
+                navigate('/items');
+            },
+            onError: () => {
+                toast.error('Failed to delete item');
+            },
+        });
+    };
+
+    const onClickEdit = () => {
+        navigate(`/items/${item.id}/edit`);
+    };
 
     return (
         <div className="container mx-auto px-4 py-8">
@@ -29,6 +64,41 @@ export const ItemDetail = ({ item }: ItemDetailProps) => {
                                     {item.category}
                                 </Badge>
                                 <h1 className="text-3xl font-bold tracking-tight">{item.name}</h1>
+                            </div>
+
+                            <div>
+                                <Button variant="outline" className="m-4" onClick={onClickEdit}>
+                                    Edit
+                                </Button>
+
+                                {/*Modal to delete item */}
+                                <AlertDialog>
+                                    <AlertDialogTrigger asChild>
+                                        <Button variant="destructive">Delete</Button>
+                                    </AlertDialogTrigger>
+
+                                    <AlertDialogContent>
+                                        <AlertDialogHeader>
+                                            <AlertDialogTitle>Delete this item?</AlertDialogTitle>
+                                            <AlertDialogDescription>
+                                                This action cannot be undone. This will permanently delete the item and remove it from the
+                                                system.
+                                            </AlertDialogDescription>
+                                        </AlertDialogHeader>
+
+                                        <AlertDialogFooter>
+                                            <AlertDialogCancel disabled={isPending}>Cancel</AlertDialogCancel>
+
+                                            <AlertDialogAction
+                                                onClick={onConfirmDelete}
+                                                disabled={isPending}
+                                                className="bg-destructive text-white hover:bg-destructive/90"
+                                            >
+                                                {isPending ? 'Deleting...' : 'Confirm Delete'}
+                                            </AlertDialogAction>
+                                        </AlertDialogFooter>
+                                    </AlertDialogContent>
+                                </AlertDialog>
                             </div>
                         </div>
 

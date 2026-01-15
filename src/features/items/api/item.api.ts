@@ -2,6 +2,7 @@ import { delay } from '@/lib/delay';
 import { mockDb } from '@/lib/mockDb';
 import { type Item } from '../types/item.types';
 import type { ItemFilters } from '../hooks/useItemFilters';
+import type { EditFormDataWithId } from '../schemas/item.schema';
 
 export interface PaginatedResponse<T> {
     items: T[];
@@ -48,12 +49,20 @@ export const itemApi = {
         return item;
     },
 
-    async createItem(item: Item) {
+    async createItem(item: Omit<Item, 'id' | 'createdAt' | 'updatedAt'>) {
         await delay();
-        mockDb.create(item);
+
+        const newItem = {
+            ...item,
+            id: Math.max(...mockDb.getAll().map((item) => item.id)) + 1,
+            createdAt: String(new Date()),
+            updatedAt: String(new Date()),
+        };
+
+        return mockDb.create(newItem);
     },
 
-    async updateItem(id: number, item: Item) {
+    async updateItem(id: number, item: EditFormDataWithId) {
         await delay();
         mockDb.update(id, item);
     },
