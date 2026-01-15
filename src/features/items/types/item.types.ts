@@ -1,11 +1,11 @@
 export interface Item {
-  id: number;
-  name: string;
-  category: string;
-  price: number;
-  description: string;
-  imageUrl: string;
-  stock: number;
-  createdAt: string;
-  updatedAt: string;
+    id: number;
+    name: string;
+    category: string;
+    price: number;
+    description: string;
+    imageUrl: string;
+    stock: number;
+    createdAt: string;
+    updatedAt: string;
 }

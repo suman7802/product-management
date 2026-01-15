@@ -1,6 +1,6 @@
-import axios from "axios";
+import axios from 'axios';
 
 export const apiClient = axios.create({
-  baseURL: "/mock-api",
-  timeout: 1000
+    baseURL: '/mock-api',
+    timeout: 1000,
 });

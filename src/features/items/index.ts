@@ -1,1 +1,1 @@
-export { ItemListPage } from "./pages/ItemListPage";
+export { ItemListPage } from './pages/ItemListPage';

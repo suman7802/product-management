@@ -1,11 +1,9 @@
-import { cn } from "@/lib/utils";
+import { cn } from '@/lib/utils';
 
 type Props = {
-  className?: string;
+    className?: string;
 };
 
 export const Skeleton = ({ className }: Props) => {
-  return (
-    <div className={cn("animate-pulse rounded-md bg-gray-200", className)} />
-  );
+    return <div className={cn('animate-pulse rounded-md bg-gray-200', className)} />;
 };
