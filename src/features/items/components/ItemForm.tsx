@@ -1,29 +1,17 @@
 import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
 import { Button } from '@/components/ui/button';
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { itemSchema, type ItemFormData } from '../schemas/item.schema';
+import { type ItemFormData } from '../schemas/item.schema';
 
 interface ItemFormProps {
     onSubmit: (data: ItemFormData) => void;
     isSubmitting?: boolean;
+    form: ReturnType<typeof useForm<ItemFormData>>;
 }
 
-export const ItemForm = ({ onSubmit, isSubmitting }: ItemFormProps) => {
-    const form = useForm<ItemFormData>({
-        resolver: zodResolver(itemSchema),
-        defaultValues: {
-            name: '',
-            category: '',
-            price: 0,
-            description: '',
-            imageUrl: '',
-            stock: 0,
-        },
-    });
-
+export const ItemForm = ({ onSubmit, isSubmitting, form }: ItemFormProps) => {
     return (
         <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
