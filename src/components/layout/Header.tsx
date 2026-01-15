@@ -1,4 +1,3 @@
-import { Button } from '@/components/ui/button';
 import { NAV_ROUTES } from '@/routes/routes.constants';
 import { Link, useLocation } from 'react-router-dom';
 import { cn } from '@/lib/utils';
@@ -29,9 +28,6 @@ export const Header = () => {
                             </Link>
                         );
                     })}
-                    <Button variant="outline" className="h-10">
-                        Add item
-                    </Button>
                 </nav>
             </div>
         </header>

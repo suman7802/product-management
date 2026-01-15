@@ -1,5 +1,5 @@
 import { ItemCard } from './ItemCard';
-import { ItemPagination } from './ItemPagination';
+import { Pagination } from '../../../components/common/pagination';
 import { ItemListSkeleton } from './ItemListSkeleton';
 import type { ItemFilters } from '../hooks/useItemFilters';
 import { Button } from '@/components/ui/button';
@@ -41,7 +41,7 @@ export const ItemList = ({ filters, onFiltersChange }: ItemListProps) => {
                     </div>
 
                     {data && data.total > 0 && (
-                        <ItemPagination
+                        <Pagination
                             page={filters.page}
                             limit={filters.limit}
                             total={data.total}

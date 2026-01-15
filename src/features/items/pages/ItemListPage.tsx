@@ -1,9 +1,3 @@
-/**
- * Route-level page
- * - No business logic
- * - No data mutation
- * - Errors bubble to ErrorBoundary
- */
 import { ItemList } from '../components/ItemList';
 import { ItemSearch } from '../components/ItemSearch';
 import { useItemFilters } from '../hooks/useItemFilters';
