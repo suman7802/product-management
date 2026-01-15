@@ -5,12 +5,14 @@ A modern, scalable product management frontend application built with React, Typ
 ## 🚀 Features
 
 ### Core Functionality
+
 - **Product Management**: Full CRUD operations for products (Create, Read, Update, Delete)
 - **URL-based Pagination**: Scalable pagination using URL query parameters (limit, offset, page)
 - **Mock API Integration**: Simulated API responses with in-memory data storage
 - **Form Handling**: Robust form validation and submission with React Hook Form and Zod
 
 ### Technical Features
+
 - **Type Safety**: Full TypeScript support with strict type checking
 - **Component Library**: Built with **shadcn/ui** for consistent, accessible components
 - **State Management**: TanStack React Query for efficient server state management
@@ -22,23 +24,27 @@ A modern, scalable product management frontend application built with React, Typ
 ## 🛠️ Tech Stack
 
 ### Core Dependencies
+
 - **React 19** - UI Library
 - **TypeScript** - Type safety
 - **Vite** - Build tool and dev server
 - **Tailwind CSS v4** - Utility-first CSS framework
 
 ### UI & Components
+
 - **shadcn/ui** - Accessible component library
 - **Radix UI** - Primitives for building UI components
 - **Lucide React** - Icon library
 - **Class Variance Authority** - Type-safe class name utilities
 
 ### State & Data
+
 - **TanStack React Query** - Server state management
 - **React Hook Form** - Form handling
 - **Zod** - Schema validation
 
 ### Developer Experience
+
 - **ESLint** - Code linting
 - **Prettier** - Code formatting
 - **PostCSS** - CSS processing
@@ -76,17 +82,20 @@ product-management/
 ## 🚦 Getting Started
 
 ### Prerequisites
+
 - Node.js 18+ and npm/yarn/pnpm
 
 ### Installation
 
 1. Clone the repository
+
 ```bash
 git clone git@github.com:suman7802/product-management.git
 cd product-management
 ```
 
 2. Install dependencies
+
 ```bash
 npm install
 # or
@@ -96,6 +105,7 @@ pnpm install
 ```
 
 3. Start the development server
+
 ```bash
 npm run dev
 # or
@@ -118,20 +128,25 @@ pnpm dev
 ## 🔧 Configuration
 
 ### Environment Setup
+
 No environment variables are required for the mock API setup. The application uses in-memory storage.
 
 ### Adding New Components with shadcn/ui
+
 ```bash
 npx shadcn add <component-name>
 ```
 
 ### Mock API
+
 The application uses a simulated API with in-memory data storage. All data is stored in RAM and persists only during the current session.
 
 ## 🎯 Key Implementation Details
 
 ### URL Query Parameters
+
 The application supports pagination through URL parameters:
+
 - `limit`: Number of items per page
 - `offset`: Starting position
 - `page`: Page number (calculated from limit and offset)
@@ -139,11 +154,13 @@ The application supports pagination through URL parameters:
 Example: `/products?limit=10&offset=20`
 
 ### Form Validation
+
 - Uses **Zod** for schema validation
 - **React Hook Form** for form state management
 - **@hookform/resolvers** for Zod integration
 
 ### Styling Approach
+
 - Utility-first CSS with Tailwind
 - Component variants using `class-variance-authority`
 - CSS merging with `tailwind-merge` and `clsx`
@@ -151,21 +168,23 @@ Example: `/products?limit=10&offset=20`
 ## 📱 Features in Detail
 
 ### Product Management
+
 1. **Add Product**: Modal/form for creating new products
 2. **Edit Product**: Inline or modal editing of existing products
 3. **Delete Product**: With confirmation dialog
 4. **Product List**: Paginated view with search/filter capabilities
 
 ### Scalability Features
+
 - URL-based state for shareable views
 - Efficient data fetching with React Query
 - Component-based architecture for easy feature addition
 - Type-safe throughout the application
 
-
 ## 📦 Build & Deployment
 
 ### Production Build
+
 ```bash
 npm run build
 ```
@@ -173,6 +192,7 @@ npm run build
 The build output will be in the `dist` directory, ready for deployment to any static hosting service (Vercel, Netlify, GitHub Pages, etc.).
 
 ### Deployment Considerations
+
 1. The mock API only works in development/browser context
 2. For production, replace mock API with real backend endpoints
 3. Update API configuration in feature/api directories
