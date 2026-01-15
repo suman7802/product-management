@@ -12,7 +12,7 @@ const DEFAULT_FILTERS: ItemFilters = {
     query: '',
     offset: 0,
     page: 1,
-    limit: 10,
+    limit: 5,
 };
 
 export const useItemFilters = () => {

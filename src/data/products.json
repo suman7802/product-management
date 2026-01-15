@@ -5,7 +5,7 @@
         "category": "Electronics",
         "price": 29.99,
         "description": "Ergonomic wireless mouse with adjustable DPI and long battery life.",
-        "imageUrl": "https://example.com/images/wireless-mouse.jpg",
+        "imageUrl": "https://sm.pcmag.com/t/pcmag_me/review/c/cooler-mas/cooler-master-mm831-wireless-gaming-mouse_j2vq.3840.jpg",
         "stock": 150,
         "createdAt": "2025-01-10T09:15:00Z",
         "updatedAt": "2025-03-02T14:22:00Z"
@@ -16,7 +16,7 @@
         "category": "Electronics",
         "price": 79.5,
         "description": "Compact tenkeyless mechanical keyboard with customizable RGB backlighting.",
-        "imageUrl": "https://example.com/images/mech-keyboard.jpg",
+        "imageUrl": "https://keychron.in/wp-content/uploads/2021/11/Keychron-K8-tenkeyless-wireless-mechanical-keyboard-for-Mac-Windows-iOS-RGB-white-backlight-with-Gateron-switch-red_1800x1800.jpg",
         "stock": 85,
         "createdAt": "2025-02-01T11:45:00Z",
         "updatedAt": "2025-04-05T10:05:00Z"

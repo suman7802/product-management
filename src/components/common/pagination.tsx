@@ -2,7 +2,7 @@ import { Button } from '@/components/ui/button';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
-interface ItemPaginationProps {
+interface IPaginationProps {
     page: number;
     limit: number;
     total: number;
@@ -13,7 +13,7 @@ interface ItemPaginationProps {
     onLimitChange: (limit: number) => void;
 }
 
-export const ItemPagination = ({ page, limit, total, totalPages, hasNext, hasPrev, onPageChange, onLimitChange }: ItemPaginationProps) => {
+export const Pagination = ({ page, limit, total, totalPages, hasNext, hasPrev, onPageChange, onLimitChange }: IPaginationProps) => {
     return (
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="text-sm text-muted-foreground">
@@ -24,7 +24,7 @@ export const ItemPagination = ({ page, limit, total, totalPages, hasNext, hasPre
                 <div className="flex items-center gap-2">
                     <span className="text-sm">Rows per page:</span>
                     <Select value={String(limit)} onValueChange={(value) => onLimitChange(Number(value))}>
-                        <SelectTrigger className="w-[80px]">
+                        <SelectTrigger className="w-20">
                             <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
