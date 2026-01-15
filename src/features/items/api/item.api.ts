@@ -48,9 +48,17 @@ export const itemApi = {
         return item;
     },
 
-    async createItem(item: Item) {
+    async createItem(item: Omit<Item, 'id' | 'createdAt' | 'updatedAt'>) {
         await delay();
-        mockDb.create(item);
+
+        const newItem = {
+            ...item,
+            id: Math.max(...mockDb.getAll().map((item) => item.id)) + 1,
+            createdAt: String(new Date()),
+            updatedAt: String(new Date()),
+        };
+
+        mockDb.create(newItem);
     },
 
     async updateItem(id: number, item: Item) {
