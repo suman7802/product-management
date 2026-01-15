@@ -1,11 +1,44 @@
 import { delay } from '@/lib/delay';
 import { mockDb } from '@/lib/mockDb';
 import { type Item } from '../types/item.types';
+import type { ItemFilters } from '../hooks/useItemFilters';
+
+export interface PaginatedResponse<T> {
+    items: T[];
+    total: number;
+    page: number;
+    limit: number;
+    hasNext: boolean;
+    hasPrev: boolean;
+    totalPages: number;
+}
 
 export const itemApi = {
-    async getItems(): Promise<Item[]> {
+    async getItems(filters: ItemFilters): Promise<PaginatedResponse<Item>> {
         await delay();
-        return mockDb.getAll();
+
+        let items = mockDb.getAll();
+
+        if (filters.query) {
+            items = items.filter((item) => item.name.toLowerCase().includes(filters.query.toLowerCase()));
+        }
+
+        const total = items.length;
+        const totalPages = Math.ceil(total / filters.limit);
+
+        const start = (filters.page - 1) * filters.limit;
+        const end = start + filters.limit;
+        const paginatedItems = items.slice(start, end);
+
+        return {
+            items: paginatedItems,
+            total,
+            page: filters.page,
+            limit: filters.limit,
+            hasNext: filters.page < totalPages,
+            hasPrev: filters.page > 1,
+            totalPages,
+        };
     },
 
     async getItem(id: number): Promise<Item> {

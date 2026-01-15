@@ -5,5 +5,5 @@ type Props = {
 };
 
 export const Skeleton = ({ className }: Props) => {
-    return <div className={cn('animate-pulse rounded-md bg-gray-200', className)} />;
+    return <div className={cn('animate-pulse rounded-md bg-gray-100', className)} />;
 };
