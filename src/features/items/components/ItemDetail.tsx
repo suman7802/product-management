@@ -67,7 +67,7 @@ export const ItemDetail = ({ item }: ItemDetailProps) => {
                             </div>
 
                             <div>
-                                <Button variant="outline" className="mr-4" onClick={onClickEdit}>
+                                <Button variant="outline" className="m-4" onClick={onClickEdit}>
                                     Edit
                                 </Button>
 

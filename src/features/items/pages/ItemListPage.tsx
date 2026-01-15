@@ -7,7 +7,7 @@ export const ItemListPage = () => {
 
     return (
         <>
-            <div className="space-y-6">
+            <div className="space-y-6 md:px-16">
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
                     <h1 className="text-2xl font-semibold">Items</h1>
                     <ItemSearch value={filters.query} onChange={(query) => updateFilters({ query })} />

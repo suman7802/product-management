@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { editItemSchema, type EditFormData } from '../schemas/item.schema';
 import { useEffect } from 'react';
 import { EditItemForm } from '../components/EditItemForm';
+import { EditItemFormSkeleton } from '../components/EditItemFormSkeleton';
 
 export const EditItemPage = () => {
     const navigate = useNavigate();
@@ -46,7 +47,7 @@ export const EditItemPage = () => {
         }
     }, [item, form]);
 
-    if (isLoading) return <div>Loading...</div>;
+    if (isLoading) return <EditItemFormSkeleton />;
 
     if (error || !item) {
         return (

@@ -118,7 +118,7 @@ export const EditItemForm = ({ onSubmit, isSubmitting, form }: EditItemFormProps
                 />
 
                 <Button type="submit" disabled={isSubmitting}>
-                    {isSubmitting ? 'Creating...' : 'Create Item'}
+                    {isSubmitting ? 'Updating...' : 'Update Item'}
                 </Button>
             </form>
         </Form>
