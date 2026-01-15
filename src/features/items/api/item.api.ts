@@ -58,7 +58,7 @@ export const itemApi = {
             updatedAt: String(new Date()),
         };
 
-        mockDb.create(newItem);
+        return mockDb.create(newItem);
     },
 
     async updateItem(id: number, item: Item) {
