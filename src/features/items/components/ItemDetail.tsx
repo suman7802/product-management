@@ -4,6 +4,8 @@ import { Calendar, Package, DollarSign, BarChart3 } from 'lucide-react';
 import { ItemImageGallery } from './ItemImageGallery';
 import { Separator } from '@/components/ui/separator';
 import type { Item } from '../types/item.types';
+import { Button } from '@/components/ui/button';
+import { useNavigate } from 'react-router-dom';
 
 interface ItemDetailProps {
     item: Item;
@@ -11,6 +13,11 @@ interface ItemDetailProps {
 
 export const ItemDetail = ({ item }: ItemDetailProps) => {
     const imageUrls = [item.imageUrl];
+    const navigate = useNavigate();
+
+    const onClickEdit = () => {
+        navigate(`/items/${item.id}/edit`);
+    };
 
     return (
         <div className="container mx-auto px-4 py-8">
@@ -29,6 +36,10 @@ export const ItemDetail = ({ item }: ItemDetailProps) => {
                                     {item.category}
                                 </Badge>
                                 <h1 className="text-3xl font-bold tracking-tight">{item.name}</h1>
+                            </div>
+
+                            <div>
+                                <Button onClick={onClickEdit}>Edit</Button>
                             </div>
                         </div>
 

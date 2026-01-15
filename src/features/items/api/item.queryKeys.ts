@@ -5,4 +5,5 @@ export const itemKeys = {
     lists: () => [...itemKeys.all, 'list'] as const,
     list: (filters: ItemFilters) => [...itemKeys.lists(), filters] as const,
     detail: (id: number) => [...itemKeys.all, id] as const,
+    item: (id: number) => [...itemKeys.all, id] as const,
 };

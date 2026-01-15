@@ -2,6 +2,7 @@ import { delay } from '@/lib/delay';
 import { mockDb } from '@/lib/mockDb';
 import { type Item } from '../types/item.types';
 import type { ItemFilters } from '../hooks/useItemFilters';
+import type { EditFormDataWithId } from '../schemas/item.schema';
 
 export interface PaginatedResponse<T> {
     items: T[];
@@ -61,7 +62,7 @@ export const itemApi = {
         return mockDb.create(newItem);
     },
 
-    async updateItem(id: number, item: Item) {
+    async updateItem(id: number, item: EditFormDataWithId) {
         await delay();
         mockDb.update(id, item);
     },
